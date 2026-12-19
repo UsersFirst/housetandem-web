@@ -49,6 +49,7 @@
   background: var(--accent-green); color: #0b1a0c;
   font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em;
 }
+.soon-badge.later { background: var(--bg-card); color: var(--text-secondary); border: 1px solid var(--border-color); }
 .game-card-body { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
 .game-card-body h3 { font-size: 1.25rem; }
 .game-card-body p { color: var(--text-secondary); font-size: 0.95rem; flex: 1; }
