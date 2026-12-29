@@ -51,7 +51,7 @@ test('the policy allows each inline script and blocks framing', () => {
   assert.ok(!script.includes('unsafe-inline') && !script.includes('unsafe-eval'));
   for (const d of ["frame-ancestors 'none'", "object-src 'none'", "base-uri 'none'"]) assert.ok(csp.includes(d), d);
   const connect = csp.split('; ').find((d) => d.startsWith('connect-src'));
-  for (const h of ['tandemonium', 'dice', 'coins']) assert.ok(connect.includes('https://' + h + '.housetandem.com'), h + ' achievements');
+  for (const h of ['tandemonium', 'dice', 'coins', 'party']) assert.ok(connect.includes('https://' + h + '.housetandem.com'), h + ' achievements');
 });
 
 test('Cloudflare Web Analytics: its two hosts on production pages only, never on the account page or on staging', () => {
