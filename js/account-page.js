@@ -175,6 +175,10 @@
       defs: 'https://dice.housetandem.com/api/achievements', icon: '🎲', stats: [['rolls', 'rolls'], ['wins', 'wins']] },
     { game: 'coins', title: 'Carnival Dozer', img: 'images/games/coinpusher.jpg', url: 'https://coins.housetandem.com',
       defs: 'https://coins.housetandem.com/api/achievements', icon: '🪙', stats: [['games', 'games'], ['coinsWon', 'coins won']] },
+    { game: 'tandem_who', title: 'Tandem Who?', img: 'images/games/tandem-who.jpg', url: 'https://party.housetandem.com',
+      defs: 'https://party.housetandem.com/api/achievements', icon: '🤖', stats: [['games', 'games'], ['wins', 'wins'], ['bestScore', 'best score'],
+        ['favouriteVotes', 'favourite votes'], ['robotsSpotted', 'robots spotted'], ['mistakenForRobot', 'times taken for a robot'],
+        ['gamesAboveRobots', 'games above the robots'], ['gamesAcrossTvs', 'games across TVs'], ['themes', 'themes played']] },
   ];
 
   /** "streaks" → "Streaks" (a game's group id as a section title). */
@@ -223,7 +227,7 @@
     open.appendChild(count);
     open.appendChild(el('span', null, 'achievements'));
     open.appendChild(el('span', 'account-ach-see', 'See all \u203a'));
-    var stats = el('div', 'account-stats account-stats-small');
+    var stats = el('div', 'account-stats account-stats-small' + (g.stats.length > 5 ? ' account-stats-many' : ''));
     g.stats.forEach(function (s) {
       var cell = el('div');
       var b = el('b', null, '0');
@@ -244,6 +248,9 @@
     open.addEventListener('click', function () { sheet.show(); });
   }
 
+  /** A stat as a number: a list (themes played) counts its entries. */
+  function statNumber(v) { return Array.isArray(v) ? v.length : Number(v) || 0; }
+
   /**
    * A game's card: "2/22" achievements and its stats. Tapping the count opens
    * the full list (uf-achievement-sheet), and each badge its card.
@@ -258,7 +265,7 @@
       var have = {};
       (mine.earned || []).forEach(function (e) { have[e.id] = e.earnedAt || true; });
       var stats = mine.stats || {};
-      g.stats.forEach(function (s) { $(g.game + '-' + s[0]).textContent = (Number(stats[s[0]]) || 0).toLocaleString(); });
+      g.stats.forEach(function (s) { $(g.game + '-' + s[0]).textContent = statNumber(stats[s[0]]).toLocaleString(); });
       renderPlay(g.game, mine.playtime);
       var count = $(g.game + '-ach');
       count.textContent = defs.filter(function (d) { return have[d.id]; }).length + '/' + defs.length;
