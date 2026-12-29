@@ -136,6 +136,7 @@
 .account-game { width: 100%; text-align: left; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 1rem; }
 .account-game-head { display: flex; gap: 0.85rem; align-items: center; margin-bottom: 0.9rem; }
 .account-game-head img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
+.account-game-icon { width: 96px; height: 54px; border-radius: 8px; flex: none; display: grid; place-items: center; font-size: 1.7rem; background: rgba(255, 255, 255, 0.08); }
 .account-game-head h2 { font-size: 1.15rem; }
 .account-game-head a { font-size: 0.9rem; white-space: nowrap; }
 .account-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
@@ -240,7 +241,7 @@
 @media (max-width: 400px) {
   .account-card { padding-left: 1rem; padding-right: 1rem; }
   .account-game { padding: 0.85rem; }
-  .account-game-head img { width: 64px; height: 36px; }
+  .account-game-head img, .account-game-icon { width: 64px; height: 36px; }
 }
 
 /* Tandemonium #612 · linking: confirm it's you, the combine screen, recent changes (each with undo). */
