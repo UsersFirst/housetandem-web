@@ -179,6 +179,12 @@
       defs: 'https://party.housetandem.com/api/achievements', icon: '🤖', stats: [['games', 'games'], ['wins', 'wins'], ['bestScore', 'best score'],
         ['favouriteVotes', 'favourite votes'], ['robotsSpotted', 'robots spotted'], ['mistakenForRobot', 'times taken for a robot'],
         ['gamesAboveRobots', 'games above the robots'], ['gamesAcrossTvs', 'games across TVs'], ['themes', 'themes played']] },
+    { game: 'tandem_know_me', title: 'Tandem Know Me?', img: 'images/games/tandem-know-me.jpg', url: 'https://party.housetandem.com',
+      defs: 'https://party.housetandem.com/api/achievements?game=tandem_know_me', icon: '🔮', stats: [['games', 'games'], ['wins', 'wins'],
+        ['bestScore', 'best score'], ['wholeOrders', 'whole orders guessed'], ['timesRead', 'times yours was guessed']] },
+    { game: 'tandem_sketch', title: 'Tandem Sketch?', img: 'images/games/tandem-sketch.jpg', url: 'https://party.housetandem.com',
+      defs: 'https://party.housetandem.com/api/achievements?game=tandem_sketch', icon: '✏️', stats: [['games', 'games'], ['wins', 'wins'],
+        ['bestScore', 'best score'], ['realFound', 'real captions found'], ['playersFooled', 'players fooled'], ['drawingsKnown', 'players who knew your drawings']] },
   ];
 
   /** "streaks" → "Streaks" (a game's group id as a section title). */
