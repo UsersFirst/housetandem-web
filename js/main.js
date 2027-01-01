@@ -45,7 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.1 }
+    // Any part of it at all: a tenth of a long page is taller than a phone, so its text would never show.
+    { threshold: 0 }
   );
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
