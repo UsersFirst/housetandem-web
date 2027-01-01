@@ -185,6 +185,9 @@
     { game: 'tandem_sketch', title: 'Tandem Sketch?', img: 'images/games/tandem-sketch.jpg', url: 'https://party.housetandem.com',
       defs: 'https://party.housetandem.com/api/achievements?game=tandem_sketch', icon: '✏️', stats: [['games', 'games'], ['wins', 'wins'],
         ['bestScore', 'best score'], ['realFound', 'real captions found'], ['playersFooled', 'players fooled'], ['drawingsKnown', 'players who knew your drawings']] },
+    { game: 'tandem_duh', title: 'Tandem Duh?', img: 'images/games/tandem-duh.jpg', url: 'https://party.housetandem.com',
+      defs: 'https://party.housetandem.com/api/achievements?game=tandem_duh', icon: '🤦', stats: [['games', 'games'], ['wins', 'wins'],
+        ['rightAnswers', 'right answers'], ['wrongAnswers', 'duh moments'], ['bestStreak', 'right in a row']] },
   ];
 
   /** "streaks" → "Streaks" (a game's group id as a section title). */
