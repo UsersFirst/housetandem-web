@@ -616,6 +616,7 @@ section {
 }
 
 .legal-content h2 {
+  scroll-margin-top: 90px;
   font-size: 1.4rem;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
