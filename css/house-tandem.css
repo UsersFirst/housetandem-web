@@ -159,6 +159,8 @@
 .btn.account-discord-small { font-size: 0.95rem; padding: 0.6rem 1rem; }
 .btn.account-steam-signin { display: inline-flex; align-items: center; gap: 0.6rem; background: #2a475e; color: #fff; border: 1px solid #66c0f4; cursor: pointer; }
 .btn.account-steam-signin:hover { background: #356084; color: #fff; }
+.btn.account-itch-signin { display: inline-flex; align-items: center; gap: 0.6rem; background: #171a21; color: #fff; border: 1px solid #fa5c5c; cursor: pointer; }
+.btn.account-itch-signin:hover { background: #4f2529; color: #fff; }
 .btn.account-step-locked:disabled, .btn.account-step-locked:disabled:hover { opacity: 0.6; cursor: not-allowed; background: #2a475e; color: #fff; transform: none; box-shadow: none; }
 .account-server-open { font-size: 0.9rem; }
 .account-perms { width: 100%; font-size: 0.88rem; color: var(--text-secondary); }
@@ -173,6 +175,7 @@
 .account-trouble .btn { width: 100%; justify-content: center; }
 .account-alt { color: var(--text-muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: center; }
 .account-link-steam { border-color: #66c0f4; }
+.account-link-itch { border-color: #fa5c5c; }
 .account-server { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
 .account-server[hidden], .account-server [hidden] { display: none; }
 .account-step-body.account-server { align-items: flex-start; }   /* in the checklist, line up with steps 1 and 3 */

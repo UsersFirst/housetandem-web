@@ -1,7 +1,7 @@
 {
   "package": "@usersfirst/identity",
-  "version": "0.6.0",
-  "sourceCommit": "ef2635f51d22d77e45b2ef6c2e560524fb231efa",
-  "sourceRef": "identity-v0.6.0",
-  "syncedAt": "2026-11-22"
+  "version": "0.7.0",
+  "sourceCommit": "e2fe9b558870cce9d48265ecc363801cc0a02f0e",
+  "sourceRef": "core-v0.17.1-2-ge2fe9b5",
+  "syncedAt": "2027-01-02"
 }

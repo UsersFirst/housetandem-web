@@ -12,7 +12,7 @@ import { askInPage } from '../lib/identity/elements/ask-switch.js';
 
 // House Tandem's own address for the API (its workers.dev address looked like phishing on Discord's consent screen).
 const API = window.HT_API || 'https://api.housetandem.com';
-const NAMES = { discord: 'Discord', steam: 'Steam' };
+const NAMES = { discord: 'Discord', steam: 'Steam', itch: 'itch.io' };
 
 // The page's first script already took any ht_* values off the address (so nothing else on
 // the page can read them) and left the fragment here for the client to finish.
@@ -29,7 +29,7 @@ const client = new IdentityClient({ apiBase: API, confirmSwitch: askInPage, ...(
 // A stored session past its date is no session.
 if (client.token && client.tokenExpired()) client.signOut();
 
-/** The pictures to show, left to right: Discord, then Steam. */
+/** The pictures to show, left to right: Discord, then Steam, then itch.io. */
 const pictures = (user) => loginPictures(user);
 
 /** Re-read the account (name, pictures, linked sign-ins) and the Tandemonium record. → the /me answer, or null */
@@ -51,7 +51,7 @@ function setDiscordScopes(list) {
 }
 
 /**
- * Go to Discord or Steam and come back to this page: signed in, or (already signed in)
+ * Go to Discord, Steam or itch.io and come back to this page: signed in, or (already signed in)
  * with that sign-in linked to this account. Linking needs a sign-in to this account from
  * the last 10 minutes; an older session gets an error with `fresh: true` (the page offers
  * "Sign in again"). Only this tab can finish a link it began (Tandemonium #612).
@@ -69,7 +69,7 @@ async function goSignIn(provider, { signIn = false } = {}) {
 
 /**
  * "Confirm it's you": sign in again with one of this account's own sign-ins, then carry
- * on with `then` ('link:steam' / 'link:discord') if it came back as the same account.
+ * on with `then` ('link:steam', 'link:discord', 'link:itch') if it came back as the same account.
  */
 const signInAgain = (provider, then) => client.confirmRedirect(provider, then, optsFor(provider));
 
@@ -278,7 +278,7 @@ window.HTAccount = {
   get linkResult() { return back.linkResult; },
   /** A sign-in that came back and was not accepted: what to tell the player, or null. */
   get signInError() { return back.signInError; },
-  /** 'link:steam' / 'link:discord' when "Confirm it's you" came back as the same account. */
+  /** 'link:steam' / 'link:discord' / 'link:itch' when "Confirm it's you" came back as the same account. */
   get afterSignIn() { return back.afterSignIn; },
   /** A Discord sign-in found a verified Steam that has its own account (Link Steam combines them). */
   get steamHasAccount() { return back.steamHasAccount; },
@@ -289,6 +289,7 @@ window.HTAccount = {
   refresh,
   signInWithDiscord: () => goSignIn('discord', { signIn: true }),
   signInWithSteam: () => goSignIn('steam', { signIn: true }),
+  signInWithItch: () => goSignIn('itch', { signIn: true }),
   link: (provider) => goSignIn(provider),
   combine,
   signInAgain,
