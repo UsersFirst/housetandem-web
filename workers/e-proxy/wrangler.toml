@@ -6,3 +6,9 @@ workers_dev = false
 routes = [
   { pattern = "e.housetandem.com", custom_domain = true },
 ]
+
+# Is this visit from our own network? Answers yes or no.
+[[services]]
+binding = "OURS"
+service = "housetandem-dashboard"
+entrypoint = "OurNetworks"
