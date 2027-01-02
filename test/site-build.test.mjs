@@ -62,6 +62,7 @@ test('Cloudflare Web Analytics: its two hosts on production pages only, never on
   assert.ok(!prod.accountCsp.includes('cloudflareinsights'));
   const headers = fs.readFileSync(path.join(prod.out, '_headers'), 'utf8');
   const account = headers.split('/account*')[1];
+  assert.ok(!headers.split('/signin*')[1].includes('cloudflareinsights'), 'nor the sign-in page');
   assert.ok(account && account.includes('Content-Security-Policy: default-src') && !account.includes('cloudflareinsights'));
   assert.ok(account.includes("frame-ancestors 'none'"), 'a whole policy, so it stands alone if it replaces the first');
   const staging = build({ env: 'staging', out: temp() });
@@ -83,6 +84,10 @@ test('sign-in values leave the address before analytics, and the account page lo
   const account = fs.readFileSync(path.join(out, 'account.html'), 'utf8');
   assert.ok(!account.includes('ht-analytics.js'));
   assert.ok(account.includes('window.__htBack'));
+  // The sign-in page every game uses: no analytics, and what a login brought leaves the address first.
+  const signin = fs.readFileSync(path.join(out, 'signin.html'), 'utf8');
+  assert.ok(!signin.includes('ht-analytics.js'));
+  assert.ok(signin.indexOf('window.__htBack') > 0 && signin.indexOf('window.__htBack') < signin.indexOf('js/signin.js'));
   // The delete page: its one-time ticket (#ht_erase) leaves the address first, and it loads no analytics.
   // Its address starts /account, so it gets the account page's policy (no visit counter) too.
   const erase = fs.readFileSync(path.join(out, 'account-delete.html'), 'utf8');

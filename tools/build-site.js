@@ -90,7 +90,8 @@ function headersFile(csp, env, accountCsp) {
   if (env !== 'production') lines.push('  X-Robots-Tag: noindex, nofollow');
   // The account page gets a whole policy of its own, without the beacon's hosts. Where the
   // host joins it to the one above, a browser enforces both, which comes to the same thing.
-  if (accountCsp && accountCsp !== csp) lines.push('', '/account*', `  Content-Security-Policy: ${accountCsp}`);
+  // The sign-in page is left out of the visit counter the same way.
+  if (accountCsp && accountCsp !== csp) for (const page of ['/account*', '/signin*']) lines.push('', page, `  Content-Security-Policy: ${accountCsp}`);
   return lines.join('\n') + '\n';
 }
 
