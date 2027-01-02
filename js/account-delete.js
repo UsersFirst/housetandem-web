@@ -1,14 +1,14 @@
-// housetandem.com/account-delete: delete your data after Steam or Discord confirms it's yours
-// (Tandemonium worker/accounts/data-delete.js). An account with both Steam and Discord confirms both.
+// housetandem.com/account-delete: delete your data after Steam, Discord or itch.io confirms it's yours
+// (Tandemonium worker/accounts/data-delete.js). An account with more than one of them confirms each.
 //
-// The delete's id and secret stay in this tab (sessionStorage) while the player signs in on Steam's or
-// Discord's own page. They come back with a one-time ticket in the address (#ht_erase=...), which only
+// The delete's id and secret stay in this tab (sessionStorage) while the player signs in on Steam's,
+// Discord's or itch.io's own page. They come back with a one-time ticket in the address (#ht_erase=...), which only
 // this tab can use: a sign-in link someone else sent can't attach your account to their delete.
 (function () {
   'use strict';
   var API = window.HT_API || 'https://api.housetandem.com';
   var KEY = 'ht_erase';
-  var NAMES = { steam: 'Steam', discord: 'Discord' };
+  var NAMES = { steam: 'Steam', discord: 'Discord', itch: 'itch.io' };
   var $ = function (id) { return document.getElementById(id); };
   var flow = null;
   var last = null;        // the last status from the API
@@ -90,7 +90,7 @@
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
   function signinButton(provider, label) {
-    var b = el('button', 'btn js-erase-signin ' + (provider === 'steam' ? 'account-steam-signin' : 'account-discord'), label);
+    var b = el('button', 'btn js-erase-signin ' + ({ steam: 'account-steam-signin', itch: 'account-itch-signin' }[provider] || 'account-discord'), label);
     b.type = 'button';
     b.dataset.provider = provider;
     return b;

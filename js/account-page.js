@@ -1,4 +1,4 @@
-// account.html: sign in with Discord or Steam, then the account's linked sign-ins (with a
+// account.html: sign in with Discord, Steam or itch.io, then the account's linked sign-ins (with a
 // Link button for the missing one) and its record in every game. Needs js/ht-account.js first
 // (both are modules, run in order). The logins, the notices and the combine question are
 // the shared elements from @usersfirst/identity (lib/identity).
@@ -71,7 +71,7 @@
     });
   }
 
-  var NAME = { discord: 'Discord', steam: 'Steam', google: 'Google' };
+  var NAME = { discord: 'Discord', steam: 'Steam', itch: 'itch.io', google: 'Google' };
 
   /**
    * "Confirm it's you": linking, undoing and deleting need a sign-in from the last 10 minutes.
@@ -80,10 +80,10 @@
    */
   function showFresh(target) {
     var ids = (A.user && A.user.identities) || {};
-    var again = ids.discord ? 'discord' : ids.steam ? 'steam' : 'discord';
+    var again = ids.discord ? 'discord' : ids.steam ? 'steam' : ids.itch ? 'itch' : 'discord';
     var btn = $('account-fresh-btn');
     btn.textContent = 'Sign in again with ' + NAME[again];
-    btn.className = 'btn account-discord-small ' + (again === 'steam' ? 'account-playtest' : 'account-discord');
+    btn.className = 'btn account-discord-small ' + (again === 'steam' ? 'account-playtest' : again === 'itch' ? 'account-itch-signin' : 'account-discord');
     btn.onclick = function () { go(btn, function () { return A.signInAgain(again, target ? 'link:' + target : undefined); }); };
     $('account-fresh').hidden = false;
     $('account-fresh').scrollIntoView({ block: 'center' });
@@ -580,7 +580,7 @@
         else { $('account-error').textContent = A.signInError; $('account-error').hidden = false; }
       }
       // "Confirm it's you" came back as the same account: start the link they asked for.
-      if (A.afterSignIn && /^link:(steam|discord)$/.test(A.afterSignIn)) {
+      if (A.afterSignIn && /^link:(steam|discord|itch)$/.test(A.afterSignIn)) {
         var target = A.afterSignIn.slice(5);
         A.link(target).catch(function (e) { sayError(e.message); });
       }
@@ -603,6 +603,7 @@
     wirePlaytest();
     $('step-signin-link').addEventListener('click', function () { go(this, function () { return A.link('discord'); }); });
     $('account-steam-btn').addEventListener('click', function () { go(this, A.signInWithSteam); });
+    $('account-itch-btn').addEventListener('click', function () { go(this, A.signInWithItch); });
     $('account-signout').addEventListener('click', function () {
       A.signOut();
       render(null);
@@ -641,9 +642,9 @@
     var final = $('delete-final');
     $('account-delete').addEventListener('click', function () {
       var ids = (A.user && A.user.identities) || {};
-      // Steam and Discord on one account: each is confirmed on the delete page, not by this one session.
-      if (ids.steam && ids.discord) { location.href = 'account-delete.html'; return; }
-      var names = ['discord', 'steam'].filter(function (p) { return ids[p]; }).map(function (p) { return p === 'discord' ? 'Discord' : 'Steam'; });
+      // More than one sign-in on the account: each is confirmed on the delete page, not by this one session.
+      var names = ['discord', 'steam', 'itch'].filter(function (p) { return ids[p]; }).map(function (p) { return NAME[p]; });
+      if (names.length > 1) { location.href = 'account-delete.html'; return; }
       $('delete-signins').textContent = names.length ? names.join(' and ') : 'all of them';
       $('delete-rides').textContent = lastMe ? $('stat-rides').textContent + ' rides' : 'all';
       $('delete-ach').textContent = lastMe ? $('stat-ach').textContent : 'all';
