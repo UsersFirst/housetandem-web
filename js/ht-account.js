@@ -209,7 +209,7 @@ function staleHandoff(a, href, win) {
 
 // Signed in, a link to another House Tandem site opens it signed in too:
 // a one-time code rides along (the session itself never goes in a URL).
-const HANDOFF_HOSTS = ['dice.housetandem.com', 'coins.housetandem.com', 'workshop.housetandem.com'];
+const HANDOFF_HOSTS = ['dice.housetandem.com', 'coins.housetandem.com', 'roulette.housetandem.com', 'workshop.housetandem.com'];
 function handoffLinks(e) {
   const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
   if (!a || a.dataset.htPlain || !client.token || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
