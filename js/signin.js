@@ -14,6 +14,7 @@ const PLACES = {
   'https://dice.housetandem.com': 'play 7, 11, Doubles',
   'https://coins.housetandem.com': 'play Carnival Dozer',
   'https://roulette.housetandem.com': 'play Roulette',
+  'https://lab.housetandem.com': 'play Carnival Saber',
   'https://workshop.housetandem.com': 'use the Workshop',
   'https://dashboard.housetandem.com': 'see the dashboard',
 };

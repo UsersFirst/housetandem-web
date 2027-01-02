@@ -65,7 +65,7 @@ function contentSecurityPolicy(hashes, api, { beacon = false } = {}) {
   return [
     "default-src 'self'",
     `script-src 'self' https://e.housetandem.com ${beacon ? CF_BEACON_SCRIPT + ' ' : ''}${hashes.join(' ')}`.trim(),
-    `connect-src 'self' ${api} https://e.housetandem.com ${beacon ? CF_BEACON_REPORT + ' ' : ''}https://tandemonium.housetandem.com https://dice.housetandem.com https://coins.housetandem.com https://party.housetandem.com`,
+    `connect-src 'self' ${api} https://e.housetandem.com ${beacon ? CF_BEACON_REPORT + ' ' : ''}https://tandemonium.housetandem.com https://dice.housetandem.com https://coins.housetandem.com https://roulette.housetandem.com https://party.housetandem.com`,
     "img-src 'self' data: https:",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
