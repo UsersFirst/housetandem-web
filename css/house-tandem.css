@@ -319,3 +319,24 @@
 #erase-done, #erase-stopped { align-items: center; text-align: center; }
 #erase-done .btn, #erase-stopped .btn { align-self: center; min-width: 14rem; justify-content: center; }
 .erase-card.finished > .account-small { display: none; }
+
+/* ===== Sign in with House Tandem (signin.html) ===== */
+.signin-page { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem 1rem; }
+.signin-home .brand-lockup { width: min(260px, 70vw); height: auto; display: block; }
+.signin-card { width: 100%; max-width: 26rem; margin: 0; }
+.signin-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.signin-stage[hidden], .signin-me[hidden], .signin-card [hidden] { display: none; }
+.signin-stage uf-signin { width: 100%; }
+.signin-stage h1 { text-wrap: balance; }
+.signin-stage .account-note { color: var(--text-secondary); text-wrap: pretty; }
+.signin-stage .btn { width: 100%; justify-content: center; cursor: pointer; }
+.signin-stage .btn b { overflow-wrap: anywhere; }
+.signin-me { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.signin-me img { border-radius: 50%; border: 2px solid var(--accent-green); object-fit: cover; }
+.signin-or { width: 100%; display: flex; align-items: center; gap: 0.75rem; margin: 0; color: var(--text-muted); font-size: 0.85rem; }
+.signin-or::before, .signin-or::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
+.signin-code { width: 9.5ch; max-width: 100%; box-sizing: border-box; padding: 0.5rem 0 0.5rem 0.3em; text-align: center; text-transform: uppercase; font: 800 2.2rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.3em;
+  color: var(--text-primary); background: var(--bg-secondary); border: 2px solid var(--border-color); border-radius: 12px; }
+.signin-code:focus { outline: none; border-color: var(--accent-green); }
+.signin-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.signin-foot { margin: 0; }

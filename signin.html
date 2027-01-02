@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sign-in values leave the address before anything else on the page runs. -->
+  <script>(function(){try{var l=location,d=function(p){var k=[];p.forEach(function(v,n){if(n.indexOf('ht_')===0)k.push(n)});k.forEach(function(n){p.delete(n)});return k.length},h=new URLSearchParams(l.hash.slice(1)),q=new URLSearchParams(l.search),o=l.hash,a=d(h),b=d(q);if(a||b){if(a)window.__htBack={hash:o};var s=q.toString(),f=h.toString();history.replaceState(null,'',l.pathname+(s?'?'+s:'')+(a?(f?'#'+f:''):l.hash))}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · House Tandem</title>
+  <meta name="description" content="Sign in to House Tandem's games with Discord, Steam or itch.io.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="images/logos/favicon.svg">
+  <link rel="icon" type="image/png" href="images/logos/favicon-64.png">
+  <link rel="apple-touch-icon" href="images/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="lib/ui/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/house-tandem.css">
+</head>
+<body>
+
+  <!-- Sign in with House Tandem (issue #90): every game and TV sends people here (js/signin.js).
+       The logins are offered in this one place. No analytics, like the account page. -->
+  <main class="signin-page">
+    <a href="index.html" class="signin-home"><img class="brand-lockup" src="images/logos/housetandem-lockup.svg" alt="House Tandem" width="2217" height="300"></a>
+    <section class="account-card signin-card" aria-labelledby="signin-title">
+      <p id="signin-wait" role="status">One moment…</p>
+
+      <div class="signin-stage" id="signin-pick" hidden>
+        <h1 id="signin-title">Sign in</h1>
+        <p class="account-note signin-asker" hidden></p>
+        <div class="signin-me" id="signin-me" hidden>
+          <img id="signin-face" alt="" width="56" height="56" referrerpolicy="no-referrer" hidden>
+          <button class="btn btn-primary" id="signin-continue" type="button">Continue as <b id="signin-name"></b></button>
+          <p class="signin-or"><span>or use another sign-in</span></p>
+        </div>
+        <uf-signin id="signin-buttons" providers="discord steam itch" block></uf-signin>
+        <p class="account-note">New here? This makes your House Tandem account, free, for all our games. Been here before? Use the same one as last time.</p>
+      </div>
+
+      <form class="signin-stage" id="signin-code" hidden>
+        <h1>Type the code on the game’s screen</h1>
+        <p class="account-note signin-asker" hidden></p>
+        <label class="signin-sr" for="signin-code-input">The 4-letter code</label>
+        <input id="signin-code-input" class="signin-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••" required>
+        <p class="account-error" id="signin-code-error" role="alert" hidden></p>
+        <button class="btn btn-primary" id="signin-code-go" type="submit">Sign in as <b id="signin-code-name"></b></button>
+        <p class="account-note"><strong>Only type a code you can see on a screen in front of you.</strong> It signs that screen in to your account.</p>
+        <button class="account-link" id="signin-code-no" type="button">Cancel</button>
+      </form>
+
+      <div class="signin-stage" id="signin-end" hidden>
+        <h1 id="signin-end-title"></h1>
+        <p class="account-lede" id="signin-end-text"></p>
+      </div>
+
+      <noscript><p class="account-error">This page needs JavaScript.</p></noscript>
+    </section>
+    <p class="account-small signin-foot"><a href="privacy.html">Privacy</a> · <a href="tos.html">Terms</a> · <a href="account.html">Your account</a> · <a href="support.html">Help</a></p>
+  </main>
+
+  <script src="js/ht-config.js"></script>
+  <script type="module" src="js/signin.js"></script>
+</body>
+</html>
