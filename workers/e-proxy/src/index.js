@@ -51,6 +51,42 @@ export function forwardHeaders(headers, ip) {
   return out;
 }
 
+// ---- Our own visits ----
+// Visits from our own network are marked `internal`, as ?internal=1 does for one browser. Which networks are ours is
+// known by another of our Workers (the OURS binding), which answers yes or no; nothing is kept here.
+const EVENT_PATHS = /^\/(e|i|batch|capture|track)(\/|$)/;
+
+async function isOurs(env, ip) {
+  if (!env || !env.OURS || !ip) return false;
+  let timer;
+  const late = new Promise((done) => { timer = setTimeout(done, 1000, false); });
+  try { return (await Promise.race([env.OURS.ours(ip), late])) === true; } catch { return false; } finally { clearTimeout(timer); }
+}
+
+/** The same events, each marked internal, as plain JSON; null when the body isn't in a form we know. */
+export async function markInternal(bytes) {
+  try {
+    const b = new Uint8Array(bytes), zipped = b[0] === 0x1f && b[1] === 0x8b;
+    const sent = await new Response(zipped ? new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')) : b).json();
+    const events = Array.isArray(sent) ? sent : sent.batch || sent.data || [sent];
+    if (!Array.isArray(events) || !events.every((x) => x && typeof x.event === 'string')) return null;
+    for (const x of events) x.properties = { ...x.properties, internal: true };
+    return JSON.stringify(sent);
+  } catch { return null; }
+}
+
+async function toApiAsOurs(request, url) {
+  const bytes = await request.arrayBuffer();
+  const headers = forwardHeaders(request.headers, request.headers.get('cf-connecting-ip'));
+  const marked = await markInternal(bytes);
+  if (marked !== null) {
+    url.searchParams.delete('compression');
+    headers.set('content-type', 'application/json');
+    headers.delete('content-encoding');
+  }
+  return fetch(`https://${API_HOST}${url.pathname}${url.search}`, { method: 'POST', headers, body: marked ?? bytes });
+}
+
 async function fromAssets(request, path, ctx) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
   const cache = caches.default;
@@ -62,10 +98,11 @@ async function fromAssets(request, path, ctx) {
   return res;
 }
 
-function toApi(request, path) {
+async function toApi(request, path, env) {
   const declared = Number(request.headers.get('content-length'));
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return new Response('Too large', { status: 413 });
-  const hasBody = request.method === 'POST';
+  const hasBody = request.method === 'POST', url = new URL(request.url);
+  if (hasBody && EVENT_PATHS.test(url.pathname) && await isOurs(env, request.headers.get('cf-connecting-ip'))) return toApiAsOurs(request, url);
   return fetch(`https://${API_HOST}${path}`, {
     method: request.method,
     headers: forwardHeaders(request.headers, request.headers.get('cf-connecting-ip')),
@@ -80,6 +117,6 @@ export default {
     if (url.pathname === '/geo') return geoResponse(request.cf && request.cf.country);
     if (url.pathname.startsWith('/static/')) return fromAssets(request, path, ctx);
     if (!forwardable(request.method, url.pathname)) return new Response('Not found', { status: 404 });
-    return toApi(request, path);
+    return toApi(request, path, env);
   },
 };

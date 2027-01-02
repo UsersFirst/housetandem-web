@@ -41,6 +41,29 @@ test('anything else is answered here and never reaches PostHog; an oversized bod
   } finally { globalThis.fetch = real; }
 });
 
+test('our own visits are marked internal; everybody else’s go through untouched', async () => {
+  const real = globalThis.fetch, sent = [];
+  globalThis.fetch = async (url, init) => { sent.push({ url: String(url), body: await new Response(init.body).arrayBuffer() }); return new Response('ok'); };
+  const text = (x) => new TextDecoder().decode(x.body);
+  try {
+    const one = JSON.stringify([{ event: '$pageview', properties: { internal: false, a: 1 } }, { event: 'play_click' }]);
+    const gz = await new Response(new Blob([one]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+    const env = { OURS: { ours: async (ip) => { if (ip === '9.9.9.9') throw new Error('down'); return ip === '5.5.5.5'; } } };
+    const call = (ip, body, path = '/i/v0/e/?compression=gzip-js&ip=0') => proxy.fetch(new Request('https://e.housetandem.com' + path, { method: 'POST', headers: { 'cf-connecting-ip': ip, 'content-type': 'text/plain' }, body }), env, { waitUntil() {} });
+    await call('5.5.5.5', gz);
+    assert.equal(sent[0].url, 'https://us.i.posthog.com/i/v0/e/?ip=0');
+    assert.deepEqual(JSON.parse(text(sent[0])).map((x) => x.properties), [{ internal: true, a: 1 }, { internal: true }]);
+    for (const ip of ['6.6.6.6', '9.9.9.9']) {
+      await call(ip, gz);
+      assert.deepEqual([sent.at(-1).url, Buffer.from(sent.at(-1).body).equals(Buffer.from(gz))], ['https://us.i.posthog.com/i/v0/e/?compression=gzip-js&ip=0', true], ip);
+    }
+    await call('5.5.5.5', 'data=abc');
+    assert.equal(text(sent.at(-1)), 'data=abc', 'a form we don’t know goes as it came');
+    await call('5.5.5.5', '{"token":"t"}', '/flags/?v=2');
+    assert.equal(text(sent.at(-1)), '{"token":"t"}', 'only events are marked');
+  } finally { globalThis.fetch = real; }
+});
+
 test('/geo still answers for the games', async () => {
   assert.deepEqual(await geoResponse('de').json(), { country: 'DE', eu: true });
   assert.deepEqual(await geoResponse('US').json(), { country: 'US', eu: false });
