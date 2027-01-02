@@ -3,7 +3,7 @@
 // Every game sends people here with a request it began (Tandemonium worker/accounts/house.js).
 // This page signs in to itself with the login they pick, then passes that on: back to the
 // game's page, or to a TV after they type the 4-letter code its screen shows.
-import { IdentityClient } from '../lib/identity/client.js';
+import { IdentityClient, loginPictures } from '../lib/identity/client.js';
 import '../lib/identity/elements/uf-signin.js';
 
 const API = window.HT_API || 'https://api.housetandem.com';
@@ -13,6 +13,7 @@ const PLACES = {
   'https://party.housetandem.com': 'play Tandem Party',
   'https://dice.housetandem.com': 'play 7, 11, Doubles',
   'https://coins.housetandem.com': 'play Carnival Dozer',
+  'https://roulette.housetandem.com': 'play Roulette',
   'https://workshop.housetandem.com': 'use the Workshop',
   'https://dashboard.housetandem.com': 'see the dashboard',
 };
@@ -44,6 +45,13 @@ const gone = () => end('This sign-in has expired', 'Go back to the game and choo
 const offline = () => end('We can’t be reached right now', 'Check your connection, then reload this page.');
 const post = (path, body, auth = false) => client.api(path, { method: 'POST', body: { id, ...body }, auth }).catch(() => null);
 
+/** The name and picture to show: both from the account's first linked login (Discord, Steam, itch.io), as the games do. */
+function me() {
+  const u = client.user || {};
+  const first = loginPictures(u)[0] || {};
+  return { name: first.name || u.name || 'you', avatar: first.avatar || '' };
+}
+
 /** Signed in here lately enough to pass on without signing in again? */
 function fresh() {
   const c = client.claims();
@@ -54,10 +62,11 @@ function pick(error = '') {
   const known = fresh();
   $('signin-me').hidden = !known;
   if (known) {
-    $('signin-name').textContent = client.user.name || 'you';
+    const { name, avatar } = me();
+    $('signin-name').textContent = name;
     const face = $('signin-face');
-    face.hidden = !client.user.avatar;
-    if (client.user.avatar) face.src = client.user.avatar;
+    face.hidden = !avatar;
+    if (avatar) face.src = avatar;
   }
   $('signin-continue').disabled = false;
   buttons.error = error;
@@ -73,7 +82,7 @@ async function finish() {
   if (r.status === 401) return pick(r.data.code === 'fresh_signin' ? '' : 'Please sign in again.');
   if (!r.ok) return pick(r.data.error || 'Sign-in isn’t working right now. Try again in a minute.');
   if (r.data.to) { location.replace(r.data.to); return; }   // (Back from the game skips this page)
-  $('signin-code-name').textContent = client.user.name || 'you';
+  $('signin-code-name').textContent = me().name;
   show('signin-code');
   $('signin-code-input').focus();
 }
